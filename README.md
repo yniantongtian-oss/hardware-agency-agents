@@ -61,6 +61,17 @@ Suggested starting points:
 - Validation closure: `Hardware Validation Engineer`
 - Hardware design review: choose the matching review skill from `hardware-design-review-validation/en/` before board release, EVT/DVT issue closure, or production introduction
 
+### Search the catalog offline
+
+Run these commands from the repository root with Python 3.10 or newer. Search reads the local catalog without installing agents or calling a model.
+
+```bash
+python scripts/search_agents.py ADC noise --lang en --limit 3
+python scripts/search_agents.py --domain power --kind review --tool power-tree --json
+```
+
+All search terms must occur in the record's ID, name, domain, summary, description or tool IDs. Matching ignores case. Repeat `--tool` to require several exact IDs. Results follow catalog order and show the Markdown path. Both languages are included by default. JSON output contains the complete matching records and returns `[]` for no matches.
+
 ## 📢 Public Notes
 
 - This repository is a collection of hardware skill documents, not an official built-in library for any single agent platform
