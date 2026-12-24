@@ -64,6 +64,17 @@
 - 验证闭环：`硬件验证工程师`
 - 硬件设计评审：投板前评审、EVT/DVT 问题闭环或量产导入前评审时，从 `hardware-design-review-validation/cn/` 选择对应评审 skill
 
+### 离线搜索岗位和评审角色
+
+在仓库根目录使用 Python 3.10 或更高版本运行以下命令。搜索直接读取本地目录，无需安装角色或调用模型。
+
+```bash
+python scripts/search_agents.py ＢＭＳ 硬件 --lang zh --limit 3
+python scripts/search_agents.py --domain power --kind review --tool power-tree --json
+```
+
+搜索会在角色 ID、名称、方向、摘要、描述和工具 ID 中匹配全部关键词，忽略大小写。重复使用 `--tool` 可要求角色同时具备多个指定工具。默认显示中英文结果，按目录顺序列出 Markdown 路径。`--json` 输出完整记录，无匹配时输出 `[]`。
+
 ## 📢 公开发布说明
 
 - 本仓库是硬件研发场景下的 skill 文档集合，不是任何单一 Agent 平台的官方内置仓库
